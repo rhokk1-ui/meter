@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오픈스트리트맵 거리 측정</title>
+    <meta
+      name="description"
+      content="OpenStreetMap Nominatim API로 출발지와 도착지의 실제 명칭을 조회하고 총 거리를 계산합니다."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <p class="eyebrow">OpenStreetMap + Nominatim</p>
+        <h1>거리 측정 앱</h1>
+        <p class="intro">
+          출발지와 도착지를 실제 존재하는 장소명으로 조회한 뒤, 두 지점 사이의 총 거리를 바로 확인해보세요.
+        </p>
+
+        <form id="distanceForm" class="distance-form" novalidate>
+          <label class="field">
+            <span>출발지</span>
+            <input id="origin" name="origin" type="text" placeholder="예: 서울역" autocomplete="off" required />
+            <ul id="originSuggestions" class="suggestions" aria-live="polite"></ul>
+          </label>
+
+          <label class="field">
+            <span>도착지</span>
+            <input id="destination" name="destination" type="text" placeholder="예: 광화문" autocomplete="off" required />
+            <ul id="destinationSuggestions" class="suggestions" aria-live="polite"></ul>
+          </label>
+
+          <button type="submit" class="primary-btn">거리 계산하기</button>
+        </form>
+
+        <p id="statusMessage" class="status" aria-live="polite"></p>
+
+        <article id="resultBox" class="result-box hidden" aria-live="polite">
+          <h2>총 거리</h2>
+          <p id="distanceText" class="distance-value">0 km</p>
+          <p id="routeSummary" class="route-summary"></p>
+          <a id="mapLink" class="map-link" href="#" target="_blank" rel="noreferrer">지도에서 보기</a>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
